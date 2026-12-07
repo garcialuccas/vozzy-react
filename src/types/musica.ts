@@ -8,6 +8,8 @@ export interface Musica {
     letra: string;
     imagemCapa: string;
     dataLancamento: string;
+    linkMusica: string;
     idAlbumNavigation: Album;
     idArtistaNavigation: Artista;
+    idGenero: string;
 }

@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Musica } from "../../types/musica";
 import type { Artista } from "../../types/artista";
-import { listar } from "../../api/generics";
+import { listar, listarPaginado } from "../../api/generics";
 import ItemMusica from "../../components/itemMusica/itemMusica";
 import HeaderNavigation from "../../components/headerNavigation/headerNavigation";
 import { Link } from "react-router-dom";
+import Player from "../../components/player/player";
 
 export function Home() {
 
@@ -14,9 +15,12 @@ export function Home() {
     const [musicaSelecionada, setMusicaSelecionada] = useState<Musica | null>(null)
     const [artistaSelecionado, setArtistaSelecionado] = useState<Artista | null>(null)
 
+    const [tocando, setTocando] = useState(false);
+    const audioRef = useRef<HTMLAudioElement | null>(null)
+
     useEffect(() => {
         async function carregarMusicas() {
-            const resposta = await listar<Musica>("Musica", 1, 5)
+            const resposta = await listarPaginado<Musica>("Musica", 1, 5)
             setMusicas(resposta.items);
         }
 
@@ -25,12 +29,38 @@ export function Home() {
 
     useEffect(() => {
         async function carregarArtistas() {
-            const resposta = await listar<Artista>("Artista", 1, 5);
+            const resposta = await listarPaginado<Artista>("Artista", 1, 5);
             setArtistas(resposta.items)
         }
 
         carregarArtistas()
     }, [])
+
+    const tocarMusica = () => {
+        if (!audioRef.current || !musicaSelecionada?.linkMusica) return;
+        audioRef.current.play();
+        setTocando(true);
+    };
+
+    const pausarMusica = () => {
+        if (!audioRef.current) return;
+        audioRef.current.pause();
+        setTocando(false);
+    };
+
+    const trocarFaixa = (direcao: "proxima" | "anterior") => {
+        if (!musicaSelecionada || musicas.length === 0) return;
+
+        const indexAtual = musicas.findIndex((m) => m.idMusica === musicaSelecionada.idMusica);
+        if (indexAtual === -1) return;
+
+        const novoIndex =
+            direcao === "proxima"
+                ? (indexAtual + 1) % musicas.length
+                : (indexAtual - 1 + musicas.length) % musicas.length;
+
+        setMusicaSelecionada(musicas[novoIndex]);
+    };
 
     return (
         <>
@@ -60,37 +90,22 @@ export function Home() {
                     <div className="musica-selecionada">
 
                         {musicaSelecionada !== null ?
-                            <>
-                                <img src={musicaSelecionada.imagemCapa} alt={musicaSelecionada.nome} />
-
-                                <div className="icones-controle-musica">
-                                    <button>
-                                        <i className="fa-solid fa-backward-step" aria-hidden="true"></i>
-                                    </button>
-
-                                    <button>
-                                        <i className="fa-solid fa-play" aria-hidden="true"></i>
-                                    </button>
-
-                                    <button>
-                                        <i className="fa-solid fa-pause" aria-hidden="true"></i>
-                                    </button>
-
-                                    <button>
-                                        <i className="fa-solid fa-forward-step" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-
-                                <Link
-                                    to={`/Detalhes/${musicaSelecionada.idArtistaNavigation?.idArtista ?? "null"}/${musicaSelecionada.idAlbumNavigation?.idAlbum ?? "null"}/${musicaSelecionada.idMusica}`}
-                                >
-                                    <i className="fa-solid fa-plus"></i>
-                                </Link>
-
-                            </> :
+                            <Player
+                                musicaSelecionada={musicaSelecionada}
+                                audioRef={audioRef}
+                                tocando={tocando}
+                                setTocando={setTocando}
+                                tocarMusica={tocarMusica}
+                                pausarMusica={pausarMusica}
+                                trocarFaixa={trocarFaixa}
+                            /> :
                             <span>Selecione uma Música!</span>
                         }
                     </div>
+
+                    {musicaSelecionada ?<Link to={`/Detalhes/${musicaSelecionada?.idArtistaNavigation.idArtista}/${musicaSelecionada?.idAlbumNavigation.idAlbum}/${musicaSelecionada?.idMusica}`}>
+                        <i className="fa-solid fa-plus"></i>
+                    </Link> : <></>}
 
                 </section>
 

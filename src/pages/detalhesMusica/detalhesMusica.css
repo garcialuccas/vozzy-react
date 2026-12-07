@@ -1,0 +1,11 @@
+.botao-estrela {
+    background: transparent;
+    color: #810100;
+    border: none;
+    font-size: 100px;
+    border-radius: 10px;
+}
+
+.botao-estrela:hover {
+    background: #ebc2c1;
+}

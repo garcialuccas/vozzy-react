@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Musica } from "../../types/musica";
-import { buscarPorId, listar } from "../../api/generics";
+import { buscarPorId, cadastrar } from "../../api/generics";
 import type { Artista } from "../../types/artista";
 import { useParams } from "react-router-dom";
 import type { Album } from "../../types/album";
@@ -8,143 +8,258 @@ import ItemMusica from "../../components/itemMusica/itemMusica";
 import type { Avaliacao } from "../../types/avaliacao";
 import CardAvaliacao from "../../components/cardAvaliacao/cardAvaliacao";
 import HeaderNavigation from "../../components/headerNavigation/headerNavigation";
+import type { Usuario } from "../../types/usuario";
+import { obterUsuario } from "../../services/sessaoService";
+import "./detalhesMusica.css";
+import Player from "../../components/player/player";
 
 export function DetalhesMusica() {
-
     const { idArtista, idAlbum, idMusica } = useParams<{
         idArtista: string;
         idAlbum: string;
         idMusica: string;
     }>();
 
-    const [artista, setArtista] = useState<Artista>()
+    const [artista, setArtista] = useState<Artista>();
+    const [usuario, setUsuario] = useState<Usuario | null>(null);
     const [album, setAlbum] = useState<Album>();
-    const [musicas, setMusicas] = useState<Musica[]>([])
-    const [musicaSelecionada, setMusicaSelecionada] = useState<Musica | null>(null)
-    const [avaliacoes, setAvaliacoes] = useState<Avaliacao[]>([])
 
-useEffect(() => {
-    async function carregarDados() {
-        try {
-            if (idArtista && idArtista !== "undefined" && idArtista !== "null") {
-                const artistaResp = await buscarPorId<Artista>("Artista", idArtista);
-                setArtista(artistaResp);
+    const [musicas, setMusicas] = useState<Musica[]>([]);
+    const [musicaSelecionada, setMusicaSelecionada] = useState<Musica | null>(null);
+
+    const [tocando, setTocando] = useState(false);
+    const audioRef = useRef<HTMLAudioElement | null>(null)
+
+    const [avaliacoes, setAvaliacoes] = useState<Avaliacao[]>([]);
+    const [novaAvaliacao, setNovaAvaliacao] = useState<Avaliacao>();
+    const [comentario, setComentario] = useState("");
+    const [estrelasSelecionadas, setEstrelasSelecionadas] = useState(0);
+
+    const modalRef = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        async function carregarUsuario() {
+            try {
+                const u = await obterUsuario();
+                setUsuario(u);
+            } catch (erro) {
+                console.error("Erro ao obter usuário:", erro);
             }
+        }
 
-            let listaMusicas: Musica[] = [];
+        carregarUsuario();
+    }, []);
 
-            if (idAlbum && idAlbum !== "undefined" && idAlbum !== "null") {
-                const albumResp = await buscarPorId<Album>("Album", idAlbum);
-                setAlbum(albumResp);
-
-                if (albumResp.musica && albumResp.musica.length > 0) {
-                    listaMusicas = albumResp.musica;
-                } else {
-                    listaMusicas = await buscarPorId<Musica[]>("Album/ListaMusicasPorAlbums", idAlbum);
+    useEffect(() => {
+        async function carregarDadosMusica() {
+            try {
+                if (idArtista && idArtista !== "undefined" && idArtista !== "null") {
+                    const artistaResp = await buscarPorId<Artista>("Artista", idArtista);
+                    setArtista(artistaResp);
                 }
+
+                let listaMusicas: Musica[] = [];
+
+                if (idAlbum && idAlbum !== "undefined" && idAlbum !== "null") {
+                    const albumResp = await buscarPorId<Album>("Album", idAlbum);
+                    setAlbum(albumResp);
+
+                    if (albumResp.musica && albumResp.musica.length > 0) {
+                        listaMusicas = albumResp.musica;
+                    } else {
+                        listaMusicas = await buscarPorId<Musica[]>("Album/ListaMusicasPorAlbums", idAlbum);
+                    }
+                }
+
+                if (listaMusicas.length === 0 && idMusica && idMusica !== "undefined") {
+                    const musicaUnica = await buscarPorId<Musica>("Musica", idMusica);
+                    listaMusicas = [musicaUnica];
+                }
+
+                setMusicas(listaMusicas);
+
+                const atual = listaMusicas.find((m) => String(m.idMusica) === idMusica) ?? listaMusicas[0] ?? null;
+                setMusicaSelecionada(atual);
+            } catch (erro) {
+                console.error("Erro ao carregar detalhes da música:", erro);
             }
+        }
 
-            // Fallback: se o álbum não retornou músicas (ou a música não tem álbum), busca a música pelo idMusica
-            if (listaMusicas.length === 0 && idMusica && idMusica !== "undefined") {
-                const musicaUnica = await buscarPorId<Musica>("Musica", idMusica);
-                listaMusicas = [musicaUnica];
-            }
+        carregarDadosMusica();
+    }, [idArtista, idAlbum, idMusica]);
 
-            setMusicas(listaMusicas);
+    useEffect(() => {
+        async function carregarAvaliacoes() {
+            const idAlvo = musicaSelecionada?.idMusica ?? idMusica;
 
-            // Seleciona a música vinda da URL ou a primeira da lista
-            const atual = listaMusicas.find((m) => String(m.idMusica) === idMusica) ?? listaMusicas[0] ?? null;
-            setMusicaSelecionada(atual);
+            if (!idAlvo || idAlvo === "undefined") return;
 
-            if (idMusica && idMusica !== "undefined") {
-                // Sem a barra final em "Musica/Avaliacao"
-                const avaliacoesResp = await buscarPorId<Avaliacao[]>("Musica/Avaliacao", idMusica);
+            try {
+                const avaliacoesResp = await buscarPorId<Avaliacao[]>(
+                    "Avaliacao/Musica/Avaliacao",
+                    String(idAlvo)
+                );
                 setAvaliacoes(avaliacoesResp);
+            } catch (erro) {
+                console.error("Erro ao carregar avaliações:", erro);
             }
+        }
+
+        carregarAvaliacoes();
+    }, [musicaSelecionada, idMusica, novaAvaliacao]);
+
+    const abrirModal = () => {
+        modalRef.current?.showModal();
+    };
+
+    const fecharModal = () => {
+        setComentario("");
+        setEstrelasSelecionadas(0);
+        modalRef.current?.close();
+    };
+
+    const handleBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+        if (event.target === modalRef.current) {
+            fecharModal();
+        }
+    };
+
+    async function cadastarAvaliacao(
+        idUsuario: string | null | undefined,
+        idMusicaAlvo: string | null | undefined,
+        nota: number
+    ) {
+        if (!idUsuario || !idMusicaAlvo) {
+            alert("Usuário ou música não identificados.");
+            return;
+        }
+
+        const dadosAvaliacao = {
+            idUsuario,
+            idMusica: idMusicaAlvo,
+            nota,
+            comentario
+        };
+
+        try {
+            const avaliacaoSalva = await cadastrar("Avaliacao", dadosAvaliacao as unknown as Avaliacao);
+            setNovaAvaliacao(avaliacaoSalva);
+            fecharModal();
         } catch (erro) {
-            console.error("Erro ao carregar detalhes da música:", erro);
+            console.error("Erro ao cadastrar avaliação:", erro);
         }
     }
 
-    carregarDados();
-}, [idArtista, idAlbum, idMusica]);
+    const tocarMusica = () => {
+        if (!audioRef.current || !musicaSelecionada?.linkMusica) return;
+        audioRef.current.play();
+        setTocando(true);
+    };
 
+    const pausarMusica = () => {
+        if (!audioRef.current) return;
+        audioRef.current.pause();
+        setTocando(false);
+    };
 
+    const trocarFaixa = (direcao: "proxima" | "anterior") => {
+        if (!musicaSelecionada || musicas.length === 0) return;
+
+        const indexAtual = musicas.findIndex((m) => m.idMusica === musicaSelecionada.idMusica);
+        if (indexAtual === -1) return;
+
+        const novoIndex =
+            direcao === "proxima"
+                ? (indexAtual + 1) % musicas.length
+                : (indexAtual - 1 + musicas.length) % musicas.length;
+
+        setMusicaSelecionada(musicas[novoIndex]);
+    };
 
     return (
-        <>
-            <div>
-                <section className="detalhes-musica-esquerda">
-                    {artista && <h3>{artista?.nome}</h3>}
-                    {album && <h2>{album.nome}</h2>}
-                    <ol>
-                        {musicas.map((m) => {
-                            console.log(m.nome);
-                            return (
-                                <ItemMusica musica={m} musicaSelecionada={musicaSelecionada} setMusicaSelecionada={setMusicaSelecionada}  key={m.idMusica}/>
-                            )
-                        })}
-                    </ol>
+        <div>
+            <section className="detalhes-musica-esquerda">
+                {artista && <h3>{artista.nome}</h3>}
+                {album && <h2>{album.nome}</h2>}
+                <ol>
+                    {musicas.map((m) => (
+                        <ItemMusica
+                            musica={m}
+                            musicaSelecionada={musicaSelecionada}
+                            setMusicaSelecionada={setMusicaSelecionada}
+                            key={m.idMusica}
+                        />
+                    ))}
+                </ol>
 
-                    {musicaSelecionada &&
-                        <>
-                            <div className="musica-selecionada">
+                {musicaSelecionada ? (
+                    <Player
+                        musicaSelecionada={musicaSelecionada}
+                        audioRef={audioRef}
+                        tocando={tocando}
+                        setTocando={setTocando}
+                        tocarMusica={tocarMusica}
+                        pausarMusica={pausarMusica}
+                        trocarFaixa={trocarFaixa}
+                    />
+                ) : (
+                    <span>Selecione uma Música!</span>
+                )}
+            </section>
 
-                                {musicaSelecionada !== null ?
-                                    <>
-                                        <img src={musicaSelecionada.imagemCapa} alt={musicaSelecionada.nome} />
+            <div className="disco"></div>
 
-                                        <div className="icones-controle-musica">
-                                            <button>
-                                                <i className="fa-solid fa-backward-step" aria-hidden="true"></i>
-                                            </button>
+            <section className="detalhes-musica-direita">
+                <HeaderNavigation />
 
-                                            <button>
-                                                <i className="fa-solid fa-play" aria-hidden="true"></i>
-                                            </button>
+                <h1>AVALIAÇÕES</h1>
 
-                                            <button>
-                                                <i className="fa-solid fa-pause" aria-hidden="true"></i>
-                                            </button>
-
-                                            <button>
-                                                <i className="fa-solid fa-forward-step" aria-hidden="true"></i>
-                                            </button>
-                                        </div>
-
-                                        <button>
-                                            <i className="fa-solid fa-pencil"></i>
-                                        </button>
-
-                                    </> :
-                                    <span>Selecione uma Música!</span>
-                                }
-                            </div>
-                        </>
-                    }
-                </section>
-
-                <div className="disco">
-
+                <div className="cards-avaliacoes">
+                    {avaliacoes.length === 0 ? (
+                        <p>Seja o primeiro a avaliar!</p>
+                    ) : (
+                        avaliacoes.map((a) => (
+                            <CardAvaliacao avaliacao={a} key={a.idAvaliacao} />
+                        ))
+                    )}
                 </div>
 
-                <section className="detalhes-musica-direita">
+                <button type="button" onClick={abrirModal}>Escrever sua Avaliacao</button>
 
-                    <HeaderNavigation />
-
-                    <h1>AVALIAÇÕES</h1>
-
-                    {
-                        avaliacoes.map((a) => {
-                            return (
-                                <CardAvaliacao avaliacao={a} key={a.idAvaliacao}/>
-                            )
-                        })
-                    }
-                </section>
-            </div>
-        </>
-    )
+                <dialog ref={modalRef} onClick={handleBackdropClick}>
+                    <h2>Avaliacao</h2>
+                    <form onSubmit={(e) => e.preventDefault()}>
+                        <p>Usuário: {usuario?.nome}</p>
+                        <input
+                            type="text"
+                            placeholder="Escreva sua Avaliação"
+                            id="texto-avaliacao"
+                            value={comentario}
+                            onChange={(e) => setComentario(e.target.value)}
+                        />
+                        <div className="estrelas">
+                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(1)}>{estrelasSelecionadas >= 1 ? "★" : "☆"}</button>
+                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(2)}>{estrelasSelecionadas >= 2 ? "★" : "☆"}</button>
+                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(3)}>{estrelasSelecionadas >= 3 ? "★" : "☆"}</button>
+                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(4)}>{estrelasSelecionadas >= 4 ? "★" : "☆"}</button>
+                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(5)}>{estrelasSelecionadas >= 5 ? "★" : "☆"}</button>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => cadastarAvaliacao(
+                                usuario?.idUsuario,
+                                String(musicaSelecionada?.idMusica ?? ""),
+                                estrelasSelecionadas
+                            )}
+                        >
+                            Enviar
+                        </button>
+                    </form>
+                    <button type="button" onClick={fecharModal}>Fechar</button>
+                </dialog>
+            </section>
+        </div>
+    );
 }
 
 export default DetalhesMusica;

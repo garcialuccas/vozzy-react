@@ -1,4 +1,4 @@
-import type { Usuario } from "./Usuario";
+import type { Usuario } from "./usuario";
 
 export interface RespostaLogin {
     token: string;

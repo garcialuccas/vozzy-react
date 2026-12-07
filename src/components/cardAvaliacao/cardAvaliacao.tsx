@@ -1,5 +1,4 @@
 import type { Avaliacao } from "../../types/avaliacao";
-import type { Usuario } from "../../types/Usuario";
 
 interface Props {
     avaliacao: Avaliacao;
@@ -10,7 +9,7 @@ export function CardAvaliacao({ avaliacao }: Props) {
     let estrelas = ""
     let i = 0;
     while (i < avaliacao.nota) {
-        estrelas.concat("★");
+        estrelas = `${estrelas}★`;
         i++
     }
 

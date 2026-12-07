@@ -29,3 +29,4 @@ export function sessaoValida() {
 
     return new Date(expiracaoUtc).getTime() > Date.now();
 }
+
