@@ -1,0 +1,72 @@
+/* Círculo vermelho concêntrico ao disco formando a meia-lua à direita */
+.circulo {
+    height: 420px;
+    width: 420px;
+    background-color: #810100;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    box-shadow: 6px 10px 20px rgba(49, 49, 49, 0.45);
+}
+
+/* Disco de vinil central */
+.disco {
+    height: 580px;
+    width: 580px;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    animation: girarDisco 10s linear infinite;
+    pointer-events: none;
+}
+
+.disco.pausado {
+    animation-play-state: paused;
+}
+
+@keyframes girarDisco {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Telas médias / Tablet paisagem */
+@media (max-width: 1029px) {
+    .circulo {
+        width: 235px;
+        height: 235px;
+        left: 50%;
+    }
+
+    .disco {
+        width: 310px;
+        height: 310px;
+        left: 50%;
+    }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+    .circulo {
+        width: 260px;
+        height: 260px;
+        top: 52%;
+        left: 50%;
+    }
+
+    .disco {
+        width: 340px;
+        height: 340px;
+        top: 52%;
+        left: 50%;
+    }
+}

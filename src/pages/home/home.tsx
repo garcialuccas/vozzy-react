@@ -7,7 +7,7 @@ import HeaderNavigation from "../../components/headerNavigation/headerNavigation
 import { Link } from "react-router-dom";
 import Player from "../../components/player/player";
 import fundoPretoImg from "../../assets/Fundo-preto.png";
-import discoImg from "../../assets/Disco.png";
+import Disco from "../../components/disco/disco";
 import "./home.css";
 
 export function Home() {
@@ -71,7 +71,6 @@ export function Home() {
         setMusicaSelecionada(musicas[novoIndex]);
     };
 
-    // Coloca o artista selecionado em primeiro lugar na fileira horizontal
     const artistasOrdenados = artistaSelecionado
         ? [
               artistaSelecionado,
@@ -82,7 +81,6 @@ export function Home() {
     return (
         <div className="fundo">
             <img src={fundoPretoImg} alt="" className="fundo-preto" />
-            <div className="circulo"></div>
 
             <section className="home-esquerda">
                 <h1 className="titulo-home">
@@ -110,23 +108,21 @@ export function Home() {
 
             <div className="musica-selecionada">
                 {musicaSelecionada !== null ? (
-                    <>
-                        <Player
-                            musicaSelecionada={musicaSelecionada}
-                            audioRef={audioRef}
-                            tocando={tocando}
-                            setTocando={setTocando}
-                            tocarMusica={tocarMusica}
-                            pausarMusica={pausarMusica}
-                            trocarFaixa={trocarFaixa}
-                        />
-                    </>
+                    <Player
+                        musicaSelecionada={musicaSelecionada}
+                        audioRef={audioRef}
+                        tocando={tocando}
+                        setTocando={setTocando}
+                        tocarMusica={tocarMusica}
+                        pausarMusica={pausarMusica}
+                        trocarFaixa={trocarFaixa}
+                    />
                 ) : (
                     <span>Selecione uma Música!</span>
                 )}
             </div>
 
-            <img className="disco" src={discoImg} alt="Disco" />
+            <Disco />
 
             <section className="home-direita">
                 <HeaderNavigation />

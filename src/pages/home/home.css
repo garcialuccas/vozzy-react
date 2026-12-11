@@ -40,43 +40,6 @@ body {
     pointer-events: none;
 }
 
-/* Círculo vermelho atrás da diagonal formando a meia-lua à direita do disco */
-.circulo {
-    height: 300px;
-    width: 300px;
-    background-color: #810100;
-    border-radius: 50%;
-    position: absolute;
-    top: 50%;
-    left: 45.8%;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    box-shadow: 6px 10px 20px rgba(49, 49, 49, 0.45);
-}
-
-/* Disco de vinil central */
-.disco {
-    height: 600px;
-    width: 600px;
-    object-fit: contain;
-    position: absolute;
-    top: 50%;
-    left: 46%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
-    animation: girarDisco 10s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes girarDisco {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-}
-
 /* ================= COLUNA ESQUERDA ================= */
 .home-esquerda {
     display: flex;
@@ -133,7 +96,7 @@ body {
     min-width: 22px;
 }
 
-/* Destaque sutil na música selecionada / hover igual à faixa 03 da imagem */
+/* Destaque sutil na música selecionada / hover */
 .item-musica:hover,
 .item-musica.selecionada,
 .item-musica.ativo {
@@ -210,12 +173,12 @@ body {
     transform: scale(1.15);
 }
 
-/* Bloco de artistas */
+/* Bloco de artistas afastado da borda direita do círculo vermelho */
 .artistas {
     display: flex;
     flex-direction: column;
     margin: auto 0;
-    padding-left: 35px;
+    padding-left: 85px;
     gap: 24px;
     overflow: hidden;
 }
@@ -347,18 +310,6 @@ body {
         width: 60%;
     }
 
-    .circulo {
-        width: 310px;
-        height: 310px;
-        left: 48%;
-    }
-
-    .disco {
-        width: 310px;
-        height: 310px;
-        left: 46%;
-    }
-
     .home-esquerda {
         top: 4%;
         left: 24px;
@@ -415,7 +366,7 @@ body {
     }
 
     .artistas {
-        padding-left: 45px;
+        padding-left: 80px;
         gap: 16px;
     }
 
@@ -460,20 +411,6 @@ body {
         content: url("/img/Fundo-preto-mobile.png");
         width: 100%;
         height: 60%;
-    }
-
-    .circulo {
-        width: 260px;
-        height: 260px;
-        top: 52%;
-        left: 50%;
-    }
-
-    .disco {
-        width: 340px;
-        height: 340px;
-        top: 52%;
-        left: 50%;
     }
 
     .home-esquerda {

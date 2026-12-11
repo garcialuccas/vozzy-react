@@ -5,6 +5,7 @@ import { listar, listarPaginado } from "../../api/generics";
 import type { Usuario } from "../../types/usuario";
 import type { Artista } from "../../types/artista";
 import "./cadastroMusica.css";
+import HeaderNavigation from "../../components/headerNavigation/headerNavigation";
 
 interface Genero {
 	idGenero: string;
@@ -314,7 +315,7 @@ export default function CadastroMusica() {
 		setPreviewCapa(URL.createObjectURL(arquivo));
 	}
 
-async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 		setMensagem(null);
 
@@ -432,20 +433,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
 				</aside>
 
 				<main className="cadastro-direita">
-					<nav className="botoes-navegacao" aria-label="Navegação principal">
-						<button type="button" aria-label="Início" onClick={() => navigate("/home")}>
-							<i className="fa-solid fa-home" aria-hidden="true"></i>
-						</button>
-						<button type="button" aria-label="Buscar" onClick={() => navigate("/pesquisa")}>
-							<i className="fa-solid fa-search" aria-hidden="true"></i>
-						</button>
-						<button type="button" aria-label="Músicas" onClick={() => navigate("/home")}>
-							<i className="fa-solid fa-headphones" aria-hidden="true"></i>
-						</button>
-						<button type="button" aria-label="Perfil" onClick={() => navigate("/login")}>
-							<i className="fa-solid fa-person" aria-hidden="true"></i>
-						</button>
-					</nav>
+					<HeaderNavigation />
 
 					<div className="container-formulario">
 						<h1 className="titulo-cadastro">ACESSO NEGADO</h1>
@@ -496,20 +484,8 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
 			</aside>
 
 			<main className="cadastro-direita">
-				<nav className="botoes-navegacao" aria-label="Navegação principal">
-					<button type="button" aria-label="Início" onClick={() => navigate("/home")}>
-						<i className="fa-solid fa-home" aria-hidden="true"></i>
-					</button>
-					<button type="button" aria-label="Buscar" onClick={() => navigate("/pesquisa")}>
-						<i className="fa-solid fa-search" aria-hidden="true"></i>
-					</button>
-					<button type="button" aria-label="Músicas" onClick={() => navigate("/home")}>
-						<i className="fa-solid fa-headphones" aria-hidden="true"></i>
-					</button>
-					<button type="button" aria-label="Perfil" onClick={() => navigate("/login")}>
-						<i className="fa-solid fa-person" aria-hidden="true"></i>
-					</button>
-				</nav>
+				
+				<HeaderNavigation />
 
 				<div className="container-formulario">
 					<h1 className="titulo-cadastro">CADASTRAR MÚSICA</h1>

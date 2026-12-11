@@ -1,177 +1,302 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-body {
+/* Container raiz garantindo fundo escuro e rolagem vertical independente do body */
+.pagina-pesquisa {
+    height: 100vh;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
     background-color: #1c1917;
-    color: #ffffff;
+    color: #EDEBDE;
+    font-family: "Arimo", sans-serif;
 }
-.navbar {
-    display: flex;
-    justify-content: space-between;
+
+/* ================= CABEÇALHO ================= */
+.header-pesquisa {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 560px) 1fr;
     align-items: center;
-    padding: 20px 60px;
-    gap: 20px;
+    padding: 32px 60px;
+    gap: 24px;
 }
-.logo {
-    display: flex;
+
+.logo-pesquisa {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 1.5rem;
-    font-weight: bold;
-    font-style: italic;
+    justify-self: start;
 }
+
+.logo-pesquisa img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Barra de pesquisa central em pílula */
 .search-bar {
     display: flex;
     align-items: center;
-    border: 1px solid #78716c;
-    border-radius: 20px;
-    padding: 8px 16px;
+    justify-self: center;
+    gap: 12px;
     width: 100%;
-    max-width: 380px; 
-    background-color: transparent;
+    max-width: 560px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(237, 235, 222, 0.45);
+    background-color: rgba(255, 255, 255, 0.03);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.search-bar .search-icon {
-    width: 18px;
-    height: 18px;
-    color: #a8a29e;
-    margin-right: 10px;
+
+.search-bar:focus-within {
+    border-color: #EDEBDE;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.search-icon {
+    color: rgba(237, 235, 222, 0.65);
     flex-shrink: 0;
 }
+
 .search-bar input {
+    width: 100%;
     background: transparent;
     border: none;
     outline: none;
+    color: #EDEBDE;
+    font-family: "Arimo", sans-serif;
+    font-size: 14px;
+}
+
+.search-bar input::placeholder {
+    color: rgba(237, 235, 222, 0.55);
+}
+
+/* Ícones de navegação claros sobre o fundo escuro */
+.header-pesquisa .botoes-navegacao {
+    justify-self: end;
+    padding-right: 0;
+    gap: 26px;
+}
+
+.header-pesquisa .botoes-navegacao a,
+.header-pesquisa .botoes-navegacao button {
+    color: #EDEBDE;
+    font-size: 20px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.header-pesquisa .botoes-navegacao a:hover,
+.header-pesquisa .botoes-navegacao button:hover {
+    transform: scale(1.15);
     color: #ffffff;
+}
+
+/* ================= CONTEÚDO PRINCIPAL ================= */
+.container-pesquisa {
     width: 100%;
-    font-size: 0.95rem;
-}
-.nav-icons {
-    display: flex;
-    gap: 20px;
-}
-.nav-icons a {
-    color: #ffffff;
-    text-decoration: none;
-    transition: opacity 0.2s;
-    display: flex;
-    align-items: center;
-}
-.nav-icons a:hover {
-    opacity: 0.7;
-}
-.container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
-.section {
-    margin-bottom: 50px;
-}
-.section h2 {
-    font-size: 1.25rem;
-    margin-bottom: 20px;
-    font-weight: 600;
-}
-.grid-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 24px;
-}
-.card-genero {
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    border: 1px solid #57534e;
-    background-size: cover;
-    background-position: center;
-    background-color: #292524;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-.card-genero:hover, .card-album:hover {
-    transform: scale(1.03);
-}
-.card-genero .overlay {
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.45);
+    max-width: 1060px;
+    margin: 24px auto 80px auto;
+    padding: 0 32px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    gap: 64px;
+}
+
+.section-pesquisa {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.section-pesquisa h2 {
+    font-family: "Arimo", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #EDEBDE;
+    letter-spacing: 0.3px;
+}
+
+/* Grade de 4 colunas para Gêneros e Álbuns */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+}
+
+.mensagem-vazia {
+    grid-column: 1 / -1;
+    color: rgba(237, 235, 222, 0.7);
+    font-size: 15px;
+}
+
+/* ================= CARDS DE GÊNERO ================= */
+.card-genero {
     position: relative;
-}
-.genre-icon {
-    width: 56px;
-    height: 56px;
-    stroke-width: 1.2;
-    color: rgba(255, 255, 255, 0.85);
-}
-.card-genero span {
-    position: absolute;
-    bottom: 12px;
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-.card-album {
     aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(237, 235, 222, 0.28);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    overflow: hidden;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-genero:hover {
+    transform: translateY(-4px);
+    border-color: rgba(237, 235, 222, 0.75);
+}
+
+.card-genero.ativo {
+    border: 2px solid #810100;
+    box-shadow: 0 0 22px rgba(129, 1, 0, 0.65);
+    transform: translateY(-4px);
+}
+
+/* Paletas tonais inspiradas nos cards da referência */
+.tema-sertanejo {
+    background: linear-gradient(155deg, rgba(112, 74, 46, 0.78), rgba(42, 27, 18, 0.92));
+}
+
+.tema-gospel {
+    background: linear-gradient(155deg, rgba(138, 108, 86, 0.75), rgba(52, 40, 34, 0.92));
+}
+
+.tema-rock {
+    background: linear-gradient(155deg, rgba(135, 135, 138, 0.72), rgba(46, 46, 48, 0.92));
+}
+
+.tema-forro {
+    background: linear-gradient(155deg, rgba(122, 78, 62, 0.78), rgba(40, 28, 26, 0.92));
+}
+
+.tema-mpb {
+    background: linear-gradient(155deg, rgba(114, 92, 46, 0.78), rgba(45, 39, 24, 0.92));
+}
+
+.tema-pop {
+    background: linear-gradient(155deg, rgba(162, 134, 146, 0.72), rgba(66, 54, 60, 0.92));
+}
+
+.tema-padrao {
+    background: linear-gradient(155deg, rgba(82, 32, 32, 0.78), rgba(28, 25, 23, 0.95));
+}
+
+.card-genero-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+}
+
+.icone-genero-svg {
+    width: 74px;
+    height: 74px;
+    fill: none;
+    stroke: #EDEBDE;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.92;
+    transition: transform 0.25s ease;
+}
+
+.card-genero:hover .icone-genero-svg {
+    transform: scale(1.06);
+}
+
+.nome-genero {
+    font-family: "Arimo", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #EDEBDE;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* ================= CARDS DE ÁLBUNS ================= */
+.card-album {
+    display: block;
+    aspect-ratio: 1 / 1;
+    width: 100%;
     border-radius: 12px;
     overflow: hidden;
     background-color: #292524;
-    cursor: pointer;
-    transition: transform 0.2s;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.card-album:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(129, 1, 0, 0.35);
+}
+
 .card-album img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
-@media (max-width: 768px) {
-    .navbar {
-        padding: 20px;
-        flex-wrap: wrap;
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 1024px) {
+    .header-pesquisa {
+        grid-template-columns: 1fr minmax(240px, 460px) 1fr;
+        padding: 24px 32px;
     }
+
+    .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-pesquisa {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 20px 20px;
+        gap: 16px;
+    }
+
+    .logo-pesquisa {
+        order: 1;
+    }
+
+    .header-pesquisa .botoes-navegacao {
+        order: 2;
+        gap: 18px;
+    }
+
     .search-bar {
         order: 3;
         max-width: 100%;
-        margin-top: 8px;
     }
-    .grid-cards {
-        gap: 16px;
+
+    .container-pesquisa {
+        padding: 0 20px;
+        margin-top: 12px;
+        gap: 44px;
     }
-}
-@media (max-width: 480px) {
-    .logo {
-        font-size: 1.3rem;
-    }
-    .nav-icons {
-        gap: 16px;
-    }
+
     .grid-cards {
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 16px;
     }
-    .genre-icon {
-        width: 44px;
-        height: 44px;
-    }
-    .section {
-        margin-bottom: 35px;
-    }
-}
 
-button.card-genero {
-    border: none;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    position: relative;
-    z-index: 1;
-}
+    .icone-genero-svg {
+        width: 56px;
+        height: 56px;
+    }
 
-button.card-genero.ativo {
-    outline: 2px solid #1db954; /* destaque visual quando selecionado */
+    .nome-genero {
+        font-size: 14px;
+    }
 }

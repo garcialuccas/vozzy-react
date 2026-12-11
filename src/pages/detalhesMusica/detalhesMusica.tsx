@@ -10,9 +10,12 @@ import CardAvaliacao from "../../components/cardAvaliacao/cardAvaliacao";
 import HeaderNavigation from "../../components/headerNavigation/headerNavigation";
 import type { Usuario } from "../../types/usuario";
 import { obterUsuario } from "../../services/sessaoService";
-import "./detalhesMusica.css";
 import Player from "../../components/player/player";
 import type { Genero } from "../../types/genero";
+import Disco from "../../components/disco/disco";
+import fundoPretoImg from "../../assets/Fundo-preto.png";
+import faixaMusicaImg from "../../assets/Faixa-musica.png";
+import "./detalhesMusica.css";
 
 export function DetalhesMusica() {
     const { idArtista, idAlbum, idMusica } = useParams<{
@@ -29,7 +32,7 @@ export function DetalhesMusica() {
     const [musicaSelecionada, setMusicaSelecionada] = useState<Musica | null>(null);
 
     const [tocando, setTocando] = useState(false);
-    const audioRef = useRef<HTMLAudioElement | null>(null)
+    const audioRef = useRef<HTMLAudioElement | null>(null);
 
     const [avaliacoes, setAvaliacoes] = useState<Avaliacao[]>([]);
     const [novaAvaliacao, setNovaAvaliacao] = useState<Avaliacao>();
@@ -38,13 +41,12 @@ export function DetalhesMusica() {
 
     const modalRef = useRef<HTMLDialogElement>(null);
 
-    const [generos, setGeneros] = useState<Genero[]>([])
+    const [generos, setGeneros] = useState<Genero[]>([]);
 
     useEffect(() => {
         async function carregarUsuario() {
             try {
                 const u = await obterUsuario();
-                console.log(u?.nome)
                 setUsuario(u);
             } catch (erro) {
                 console.error("Erro ao obter usuário:", erro);
@@ -89,7 +91,7 @@ export function DetalhesMusica() {
                             .filter((g): g is Genero => g != null)
                             .map((g) => [g.idGenero, g])
                     ).values()
-                )
+                );
 
                 setGeneros(generosUnicos);
 
@@ -144,7 +146,6 @@ export function DetalhesMusica() {
         idMusicaAlvo: string | null | undefined,
         nota: number
     ) {
-        console.log(idUsuario, idMusicaAlvo)
         if (!idUsuario || !idMusicaAlvo) {
             alert("Usuário ou música não identificados.");
             return;
@@ -158,7 +159,7 @@ export function DetalhesMusica() {
         };
 
         try {
-            const avaliacaoSalva = await cadastrar("Avaliacao", dadosAvaliacao as unknown as Avaliacao);
+            const avaliacaoSalva = await cadastrar("Avaliacao/CadastrarAvaliacao", dadosAvaliacao as unknown as Avaliacao);
             setNovaAvaliacao(avaliacaoSalva);
             fecharModal();
         } catch (erro) {
@@ -193,20 +194,29 @@ export function DetalhesMusica() {
     };
 
     return (
-        <div>
+        <div className="fundo">
+            <img src={fundoPretoImg} alt="" className="fundo-preto" />
+
             <section className="detalhes-musica-esquerda">
-                {artista && <h3>{artista.nome}</h3>}
-                {album && <h2>{album.nome}</h2>}
-                {generos.length > 0 && (
-                    <div className="generos-album">
-                        {generos.map((g) => (
-                            <span key={g.idGenero} className="tag-genero">
-                                {g.nome}
-                            </span>
-                        ))}
-                    </div>
-                )}
-                <ol>
+                <div className="cabecalho-album">
+                    {artista && <h3 className="artista-album">{artista.nome}</h3>}
+                    {album && <h1 className="titulo-album">{album.nome}</h1>}
+                    {generos.length > 0 && (
+                        <div className="generos-album">
+                            {generos.map((g) => (
+                                <span key={g.idGenero} className="tag-genero">
+                                    {g.nome}
+                                </span>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                <ol className="lista-musicas">
+                    {musicas.length === 0 && (
+                        <span>Nenhuma música foi carregada.</span>
+                    )}
+
                     {musicas.map((m) => (
                         <ItemMusica
                             musica={m}
@@ -216,7 +226,12 @@ export function DetalhesMusica() {
                         />
                     ))}
                 </ol>
+            </section>
 
+            {/* Barra inferior do player */}
+            <img className="faixa-musica" src={faixaMusicaImg} alt="" />
+
+            <div className="musica-selecionada">
                 {musicaSelecionada ? (
                     <Player
                         musicaSelecionada={musicaSelecionada}
@@ -230,57 +245,87 @@ export function DetalhesMusica() {
                 ) : (
                     <span>Selecione uma Música!</span>
                 )}
-            </section>
+            </div>
 
-            <div className="disco"></div>
+            <Disco />
 
             <section className="detalhes-musica-direita">
                 <HeaderNavigation />
 
-                <h1>AVALIAÇÕES</h1>
+                <div className="avaliacoes-container">
+                    <h2 className="titulo-avaliacoes">AVALIAÇÕES</h2>
 
-                <div className="cards-avaliacoes">
-                    {avaliacoes.length === 0 ? (
-                        <p>Seja o primeiro a avaliar!</p>
-                    ) : (
-                        avaliacoes.map((a) => (
-                            <CardAvaliacao avaliacao={a} key={a.idAvaliacao} />
-                        ))
-                    )}
+                    <div className="cards-avaliacoes">
+                        {avaliacoes.length === 0 ? (
+                            <p className="sem-avaliacoes">Seja o primeiro a avaliar!</p>
+                        ) : (
+                            avaliacoes.map((a) => (
+                                <CardAvaliacao avaliacao={a} key={a.idAvaliacao} />
+                            ))
+                        )}
+                    </div>
+
+                    <button
+                        type="button"
+                        className="btn-avaliar"
+                        onClick={abrirModal}
+                    >
+                        Escrever sua Avaliação
+                    </button>
                 </div>
 
-                <button type="button" onClick={abrirModal}>Escrever sua Avaliacao</button>
-
-                <dialog ref={modalRef} onClick={handleBackdropClick}>
-                    <h2>Avaliacao</h2>
-                    <form onSubmit={(e) => e.preventDefault()}>
-                        <p>Usuário: {usuario?.nome}</p>
-                        <input
-                            type="text"
-                            placeholder="Escreva sua Avaliação"
-                            id="texto-avaliacao"
-                            value={comentario}
-                            onChange={(e) => setComentario(e.target.value)}
-                        />
-                        <div className="estrelas">
-                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(1)}>{estrelasSelecionadas >= 1 ? "★" : "☆"}</button>
-                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(2)}>{estrelasSelecionadas >= 2 ? "★" : "☆"}</button>
-                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(3)}>{estrelasSelecionadas >= 3 ? "★" : "☆"}</button>
-                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(4)}>{estrelasSelecionadas >= 4 ? "★" : "☆"}</button>
-                            <button className="botao-estrela" type="button" onClick={() => setEstrelasSelecionadas(5)}>{estrelasSelecionadas >= 5 ? "★" : "☆"}</button>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => cadastarAvaliacao(
-                                usuario?.idUsuario,
-                                String(musicaSelecionada?.idMusica ?? ""),
-                                estrelasSelecionadas
-                            )}
-                        >
-                            Enviar
-                        </button>
-                    </form>
-                    <button type="button" onClick={fecharModal}>Fechar</button>
+                <dialog
+                    ref={modalRef}
+                    className="modal-avaliacao"
+                    onClick={handleBackdropClick}
+                >
+                    <div className="modal-conteudo">
+                        <h2>Avaliação</h2>
+                        <form onSubmit={(e) => e.preventDefault()}>
+                            <p>Usuário: {usuario?.nome ?? "Visitante"}</p>
+                            <input
+                                type="text"
+                                placeholder="Escreva sua avaliação..."
+                                id="texto-avaliacao"
+                                value={comentario}
+                                onChange={(e) => setComentario(e.target.value)}
+                            />
+                            <div className="estrelas">
+                                {[1, 2, 3, 4, 5].map((estrela) => (
+                                    <button
+                                        key={estrela}
+                                        className="botao-estrela"
+                                        type="button"
+                                        onClick={() => setEstrelasSelecionadas(estrela)}
+                                    >
+                                        {estrelasSelecionadas >= estrela ? "★" : "☆"}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="modal-acoes">
+                                <button
+                                    type="button"
+                                    className="btn-enviar-avaliacao"
+                                    onClick={() =>
+                                        cadastarAvaliacao(
+                                            usuario?.idUsuario,
+                                            String(musicaSelecionada?.idMusica ?? ""),
+                                            estrelasSelecionadas
+                                        )
+                                    }
+                                >
+                                    Enviar
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn-fechar-modal"
+                                    onClick={fecharModal}
+                                >
+                                    Fechar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </dialog>
             </section>
         </div>

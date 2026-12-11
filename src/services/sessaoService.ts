@@ -17,11 +17,11 @@ export function salvarSessao(dados: RespostaLogin): void {
 }
 
 export function obterToken(): string | null {
-    return sessionStorage.getItem("token");
+    return localStorage.getItem("token");
 }
 
 export function obterUsuario(): Usuario | null {
-    const usuario = sessionStorage.getItem("usuario");
+    const usuario = localStorage.getItem("usuario");
     if (!usuario) return null;
 
     try {

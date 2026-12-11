@@ -1,0 +1,288 @@
+
+
+
+
+.cadastro-album-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  font-family: "Arimo", sans-serif;
+  background-color: #EDEBDE;
+  overflow-x: hidden;
+}
+
+
+/* Fundo preto com corte diagonal */
+.cadastro-album-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: #141212;
+  clip-path: polygon(0 0, 50% 0, 35% 100%, 0 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+/* Esquerda (sobre a área preta diagonal) */
+.cadastro-album-esquerda {
+  position: relative;
+  z-index: 1;
+  color: #EDEBDE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 56px 40px 32px;
+  text-align: center;
+}
+
+
+.box-foto-album {
+  width: 290px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #242020;
+  border: 1.5px solid rgba(237, 235, 222, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.foto-album-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.foto-album-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #b8b2a6;
+  font-size: 15px;
+}
+
+
+.foto-album-placeholder i {
+  font-size: 46px;
+  color: #810100;
+}
+
+
+.btn-escolher-foto-album {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background-color: #262222;
+  color: #EDEBDE;
+  border: 1px solid rgba(237, 235, 222, 0.25);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+
+.btn-escolher-foto-album:hover {
+  background-color: #363030;
+  transform: scale(1.02);
+}
+
+
+.descricao-album-lateral {
+  max-width: 290px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b8b2a6;
+}
+
+
+/* Direita (sobre a área creme diagonal) */
+.cadastro-album-direita {
+  position: relative;
+  z-index: 1;
+  color: #1c1917;
+  padding: 96px 56px 48px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+.botoes-navegacao-album {
+  position: absolute;
+  top: 32px;
+  right: 48px;
+  display: flex;
+  gap: 28px;
+}
+
+
+.botoes-navegacao-album button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #1c1917;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+
+.botoes-navegacao-album button:hover {
+  transform: scale(1.15);
+}
+
+
+.container-formulario-album {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+
+.titulo-cadastro-album {
+  font-family: "BBH Bartle", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #810100;
+  margin-bottom: 24px;
+  line-height: 1.15;
+}
+
+
+.form-album {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.linha-dupla-album {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+
+.campo-form-album {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.campo-form-album label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+
+.campo-form-album input,
+.campo-form-album select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #a8a29e;
+  background-color: rgba(255, 255, 255, 0.65);
+  color: #1c1917;
+  font-size: 14px;
+  font-family: "Arimo", sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+
+.campo-form-album input:focus,
+.campo-form-album select:focus {
+  border-color: #810100;
+}
+
+
+.msg-sucesso-album {
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+.msg-erro-album {
+  color: #810100;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+.btn-salvar-album {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background-color: #810100;
+  color: #EDEBDE;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+
+.btn-salvar-album:hover:not(:disabled) {
+  background-color: #690100;
+  transform: scale(1.02);
+}
+
+
+.btn-salvar-album:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* Responsividade Mobile */
+@media (max-width: 900px) {
+  .cadastro-album-page {
+    grid-template-columns: 1fr;
+  }
+
+
+  .cadastro-album-page::before {
+    position: absolute;
+    height: 420px;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+  }
+
+
+  .cadastro-album-esquerda {
+    padding: 80px 20px 44px;
+  }
+
+
+  .botoes-navegacao-album button {
+    color: #EDEBDE;
+  }
+
+
+  .cadastro-album-direita {
+    padding: 24px 24px 40px;
+  }
+
+
+  .linha-dupla-album {
+    grid-template-columns: 1fr;
+  }
+}
