@@ -1,0 +1,193 @@
+* {
+  margin: 0; /* Remove todas as margens externas padrão do navegador */
+  padding: 0; /* Remove todos os espaçamentos internos padrão */
+  box-sizing: border-box; /* Faz com que bordas e paddings não aumentem o tamanho final das caixas */
+  font-family: "Arimo", sans-serif; /* Define a fonte "Arimo" como padrão para todos os textos da página */
+}
+
+
+html, body {
+  height: 100vh; /* Trava a altura da página no tamanho exato da janela do navegador */
+  width: 100vw; /* Trava a largura da página no tamanho exato da janela */
+  overflow: hidden; /* Bloqueia e esconde qualquer barra de rolagem vertical ou horizontal */
+  background-color: #EDEBDE; /* Pinta o fundo da tela com a cor creme */
+  color: #1c1917; /* Define a cor padrão dos textos como preto/marrom escuro */
+}
+
+
+.tela-login {
+  position: relative; /* Serve de referência para posicionar os ícones do topo no canto direito */
+  height: 100vh; /* Faz a tela de login ocupar 100% da altura da janela */
+  width: 100%; /* Faz ocupar 100% da largura disponível */
+  display: flex; /* Ativa o Flexbox para alinhar o conteúdo */
+  flex-direction: column; /* Organiza os itens em coluna (um embaixo do outro) */
+  justify-content: center; /* Centraliza o bloco de login no meio vertical da tela */
+  align-items: center; /* Centraliza o bloco de login no meio horizontal da tela */
+  padding: 20px; /* Dá uma margem interna de segurança de 20px nas bordas */
+}
+
+
+.botoes-navegacao {
+  position: absolute; /* Tira a barra de ícones do centro e permite fixá-la no canto da tela */
+  top: 40px; /* Coloca os ícones a 40px de distância do topo */
+  right: 60px; /* Coloca os ícones a 60px de distância da borda direita */
+  display: flex; /* Coloca os 4 ícones lado a lado */
+  gap: 32px; /* Dá 32px de espaço entre cada ícone */
+}
+
+
+.botoes-navegacao button {
+  background: none; /* Tira o fundo cinza padrão dos botões */
+  border: none; /* Tira a borda padrão dos botões */
+  font-size: 24px; /* Define o tamanho dos ícones */
+  color: #1c1917; /* Pinta os ícones na cor escura */
+  cursor: pointer; /* Muda a seta do mouse para "mãozinha" ao passar por cima */
+  transition: transform 0.2s; /* Deixa suave o efeito de aumentar quando o mouse passa */
+}
+
+
+.botoes-navegacao button:hover {
+  transform: scale(1.15); /* Aumenta o ícone em 15% quando o mouse passa por cima */
+}
+
+
+.container-login {
+  width: 100%; /* Faz a caixa ocupar toda a largura disponível até o limite abaixo */
+  max-width: 380px; /* Limita a largura máxima do formulário a 380px para não ficar esticado demais */
+  display: flex; /* Ativa o Flexbox */
+  flex-direction: column; /* Empilha a logo em cima e o formulário embaixo */
+  align-items: center; /* Centraliza a logo e os campos na horizontal */
+  gap: 65px; /* Cria um espaço de 65px entre a logo e o início do formulário */
+}
+
+
+.logo-vozzy {
+  width: 280px; /* Define a largura da imagem da logo */
+  max-width: 85%; /* Garante que a logo nunca ultrapasse 85% da largura da tela */
+  height: auto; /* Ajusta a altura automaticamente para não achatar nem esticar a logo */
+  object-fit: contain; /* Garante que a logo apareça inteira sem cortes */
+}
+
+
+.form-login {
+  width: 100%; /* Faz o formulário ocupar os 380px de largura do .container-login */
+  display: flex; /* Ativa o Flexbox */
+  flex-direction: column; /* Empilha o campo de Email, o campo de Senha e o botão um embaixo do outro */
+  gap: 45px; /* Define 45px de distância vertical entre cada campo */
+}
+
+
+.campo-input {
+  display: flex; /* Ativa o Flexbox para organizar o texto (label) e a caixa de digitar (input) */
+  flex-direction: column; /* Coloca o nome do campo ("Email"/"Senha") em cima e a linha de digitar embaixo */
+  width: 100%; /* Faz o campo ocupar toda a largura do formulário */
+}
+
+
+.campo-input label {
+  font-size: 16px; /* Tamanho da letra dos textos "Email" e "Senha" */
+  color: #1c1917; /* Cor escura para o texto */
+  margin-bottom: 12px; /* Dá 12px de espaço entre o texto e a linha de digitar */
+}
+
+
+.campo-input input {
+  width: 100%; /* Faz a linha de digitar ocupar 100% da largura */
+  background: transparent; /* Deixa o fundo da caixa invisível (mostrando o creme da página) */
+  border: none; /* Remove as 4 bordas padrão da caixa de texto */
+  border-bottom: 1.5px solid #57534e; /* Cria apenas uma linha fina na parte de baixo para digitar em cima */
+  padding: 6px 2px; /* Dá um pequeno respiro interno para o texto digitado não colar na linha */
+  font-size: 16px; /* Tamanho da letra que o usuário vai digitar */
+  color: #1c1917; /* Cor da letra digitada */
+  outline: none; /* Remove aquele contorno azul/preto padrão do navegador quando clica no campo */
+  transition: border-color 0.2s; /* Suaviza a troca de cor da linha ao clicar */
+}
+
+
+.campo-input input:focus {
+  border-bottom: 2px solid #810100; /* Deixa a linha mais grossa e vermelha quando o usuário clica para digitar */
+}
+
+
+.btn-entrar {
+  align-self: center; /* Centraliza o botão no meio do formulário */
+  margin-top: 15px; /* Dá um espaço extra de 15px acima do botão */
+  width: 190px; /* Largura do botão */
+  height: 46px; /* Altura do botão */
+  background-color: #810100; /* Pinta o botão de vermelho escuro */
+  color: #EDEBDE; /* Pinta a palavra "Entrar" na cor creme */
+  border: none; /* Remove bordas padrão */
+  border-radius: 30px; /* Arredonda as pontas do botão em formato de pílula */
+  font-size: 16px; /* Tamanho da letra "Entrar" */
+  font-weight: 700; /* Deixa a letra em negrito */
+  cursor: pointer; /* Muda o cursor para "mãozinha" ao passar o mouse */
+  box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.35); /* Adiciona uma sombra suave embaixo do botão */
+  transition: transform 0.2s, background-color 0.2s; /* Suaviza o aumento de tamanho e troca de cor ao passar o mouse */
+}
+
+
+.btn-entrar:hover {
+  transform: scale(1.04); /* Aumenta levemente o botão (4%) quando o mouse passa por cima */
+  background-color: #690100; /* Escurece um pouco o vermelho do botão ao passar o mouse */
+}
+
+
+/* ================= RESPONSIVIDADE MOBILE (até 768px) ================= */
+/* Ativa estas regras apenas quando a tela tiver no máximo 768px de largura (celulares e tablets) */
+@media (max-width: 768px) {
+  html, body {
+    height: auto; /* Libera a altura fixa do PC caso o teclado do celular abra e precise rolar a tela */
+    min-height: 100vh; /* Garante que a página ocupe pelo menos a altura inteira do celular */
+    overflow-y: auto; /* Libera a rolagem vertical se necessário */
+  }
+
+
+  .tela-login {
+    min-height: 100vh; /* Mantém a altura mínima da tela */
+    padding: 80px 32px 40px 32px; /* Espaçamento interno: 80px em cima (para não bater nos ícones), 32px nos lados e 40px embaixo */
+    justify-content: flex-start; /* Alinha o conteúdo a partir do topo em vez de centralizar no meio da tela */
+  }
+
+
+  .botoes-navegacao {
+    top: 24px; /* Aproxima os ícones do topo da tela do celular */
+    right: 24px; /* Aproxima os ícones da borda direita */
+    gap: 18px; /* Diminui o espaço entre os ícones para caberem bem */
+  }
+
+
+  .botoes-navegacao button {
+    font-size: 18px; /* Diminui o tamanho dos ícones para o celular */
+  }
+
+
+  .container-login {
+    margin-top: 45px; /* Dá uma distância de 45px abaixo da área dos ícones */
+    max-width: 310px; /* Reduz a largura máxima do formulário para caber confortavelmente em telas estreitas */
+    gap: 55px; /* Diminui um pouco o espaço entre a logo e o formulário */
+  }
+
+
+  .logo-vozzy {
+    width: 210px; /* Reduz o tamanho da logo no celular */
+  }
+
+
+  .form-login {
+    gap: 38px; /* Aproxima um pouco os campos de Email e Senha */
+  }
+
+
+  .campo-input label {
+    font-size: 14px; /* Diminui o tamanho dos textos "Email" e "Senha" */
+    margin-bottom: 8px; /* Aproxima o texto da linha de digitar */
+  }
+
+
+  .btn-entrar {
+    margin-top: 20px; /* Espaço acima do botão */
+    width: 165px; /* Diminui a largura do botão no celular */
+    height: 40px; /* Diminui a altura do botão */
+    font-size: 14px; /* Diminui o tamanho da letra "Entrar" */
+  }
+}

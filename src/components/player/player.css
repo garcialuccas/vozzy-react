@@ -1,0 +1,66 @@
+/* ================= BARRA DO PLAYER (CANTO INFERIOR ESQUERDO) ================= */
+.faixa-musica {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 46%;
+    height: 105px;
+    object-fit: fill;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(6px -2px 14px rgba(129, 1, 0, 0.55));
+}
+
+.musica-selecionada {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    height: 28%;
+    padding: 0 36px 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    z-index: 7;
+    color: #EDEBDE;
+    font-family: "Arimo", sans-serif;
+}
+
+.musica-selecionada img {
+    height: 58px;
+    width: 58px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.icones-controle-musica {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.icones-controle-musica button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #EDEBDE;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.icones-controle-musica button:hover {
+    transform: scale(1.15);
+}
+
+.btn-detalhes-musica {
+    color: #EDEBDE;
+    font-size: 18px;
+    opacity: 0.85;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-detalhes-musica:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}

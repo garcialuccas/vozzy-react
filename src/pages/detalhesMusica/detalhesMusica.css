@@ -9,3 +9,837 @@
 .botao-estrela:hover {
     background: #ebc2c1;
 }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arimo", sans-serif;
+}
+
+html,
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #EDEBDE;
+}
+
+
+
+
+.fundo {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background-color: #EDEBDE;
+}
+
+
+
+
+.fundo-preto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 63%;
+    height: 100vh;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+
+
+.circulo {
+    height: 470px;
+    width: 470px;
+    background-color: #810100;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    box-shadow: 5px 10px 15px rgba(49, 49, 49, 0.5);
+}
+
+
+
+
+.disco {
+    height: 487px;
+    width: 487px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -49%);
+    z-index: 5;
+    animation: girarDisco 10s linear infinite;
+    pointer-events: none;
+}
+
+
+
+
+@keyframes girarDisco {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+
+
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+
+
+.musica-esquerda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-left: 5vw;
+    z-index: 3;
+}
+
+
+
+
+.musica-destaque {
+    width: 100%;
+    max-width: 310px;
+    display: flex;
+    flex-direction: column;
+    color: #EDEBDE;
+}
+
+
+
+
+.capa-destaque {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+
+
+
+.info-musica-destaque {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+
+
+
+.info-musica-destaque h2 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #EDEBDE;
+}
+
+
+
+
+.info-musica-destaque span {
+    font-size: 13px;
+    color: #d6d3d1;
+}
+
+
+
+
+.controles-player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+
+
+.controles-player button {
+    background: none;
+    border: none;
+    color: #EDEBDE;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+
+
+
+.controles-player button:hover {
+    transform: scale(1.15);
+    color: #810100;
+}
+
+
+
+
+.controles-player .btn-play {
+    font-size: 24px;
+}
+
+
+
+
+.tempos-musica {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #d6d3d1;
+}
+
+
+
+
+.avaliacoes-direita {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 52%;
+    height: 100vh;
+    padding: 40px 0 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 4;
+}
+
+
+
+
+.botoes-navegacao {
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    padding-right: 60px;
+}
+
+
+
+
+.botoes-navegacao button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #1c1917;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+
+
+
+.botoes-navegacao button:hover {
+    transform: scale(1.15);
+}
+
+
+
+
+.conteudo-avaliacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: auto 0;
+    padding-left: clamp(130px, 11vw, 190px);
+}
+
+
+
+
+.titulo-avaliacoes {
+    font-family: "BBH Bartle", sans-serif;
+    font-size: clamp(3rem, 4.5vw, 5.2rem);
+    line-height: 0.95;
+    color: #810100;
+    align-self: flex-end;
+    padding-right: 60px;
+    text-align: left;
+}
+
+
+
+
+.lista-cards-avaliacao {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+
+
+
+.lista-cards-avaliacao::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+
+.card-avaliacao {
+    flex-shrink: 0;
+    width: 320px;
+    min-height: 360px;
+    background-color: #d9bdb6;
+    border-radius: 36px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #1c1917;
+}
+
+
+
+
+.card-topo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+
+
+
+.avatar-user {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #EDEBDE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: #1c1917;
+}
+
+
+
+
+.nome-user {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+
+
+.texto-comentario {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 24px 0;
+}
+
+
+
+
+.estrelas-avaliacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #EDEBDE;
+    padding: 8px 16px;
+    border-radius: 20px;
+    width: fit-content;
+    margin-bottom: 18px;
+}
+
+
+
+
+.estrelas-avaliacao i {
+    color: #810100;
+    font-size: 15px;
+}
+
+
+
+
+.acoes-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+
+
+.acoes-card button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #810100;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+
+
+
+.acoes-card button:hover {
+    transform: scale(1.15);
+}
+
+
+
+
+/* ================= TELAS MÉDIAS (até 1029px) ================= */
+@media (max-width: 1029px) {
+    .fundo-preto {
+        width: 63%;
+        height: 100vh;
+        object-fit: fill;
+    }
+
+
+
+
+    .circulo {
+        width: 310px;
+        height: 310px;
+    }
+
+
+
+
+    .disco {
+        width: 440px;
+        height: 440px;
+    }
+
+
+
+
+    .musica-esquerda {
+        padding-left: 28px;
+        width: 35%;
+    }
+
+
+
+
+    .musica-destaque {
+        max-width: 255px;
+        margin-left: 35px;
+    }
+
+
+
+
+    .info-musica-destaque h2 {
+        font-size: 17px;
+    }
+
+
+
+
+    .avaliacoes-direita {
+        width: 52%;
+        padding: 30px 0 30px 20px;
+    }
+
+
+
+
+    .botoes-navegacao {
+        gap: 22px;
+        padding-right: 24px;
+    }
+
+
+
+
+    .botoes-navegacao button {
+        font-size: 21px;
+    }
+
+
+
+
+    .conteudo-avaliacoes {
+        padding-left: 115px;
+        gap: 20px;
+    }
+
+
+
+
+    .titulo-avaliacoes {
+        font-family: "BBH Bartle", sans-serif;
+        font-size: 65px;
+        padding-right: 145px;
+    }
+
+
+
+
+    .card-avaliacao {
+        width: 255px;
+        min-height: 295px;
+        border-radius: 28px;
+        padding: 24px 20px;
+        position: relative;
+        left: 90px;
+    }
+}
+
+
+
+
+/* ================= RESPONSIVIDADE MOBILE (até 768px) ================= */
+@media (max-width: 768px) {
+
+
+
+
+    html,
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+
+
+
+    .fundo {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+    }
+
+
+
+
+    .fundo-preto {
+        content: url("/img/Fundo-preto-mobile.png");
+        width: 100%;
+        height: 90%;
+        object-fit: fill;
+    }
+
+
+
+
+    .circulo {
+        width: 54vw;
+        height: 54vw;
+        max-width: 245px;
+        max-height: 245px;
+        top: 80%;
+    }
+
+
+
+
+    .disco {
+        width: 70vw;
+        height: 70vw;
+        max-width: 355px;
+        max-height: 355px;
+        top: 80%;
+    }
+
+
+
+
+    .musica-esquerda {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 80px 36px 150px 36px;
+        justify-content: center;
+    }
+
+
+
+
+    .musica-destaque {
+        max-width: 250px;
+        margin-bottom: 155px;
+        margin-right: 40px;
+    }
+
+
+
+
+    .capa-destaque {
+        margin-bottom: 18px;
+    }
+
+
+
+
+    .info-musica-destaque {
+        margin-bottom: 20px;
+    }
+
+
+
+
+    .info-musica-destaque h2 {
+        font-size: 18px;
+    }
+
+
+
+
+    .controles-player {
+        margin-bottom: 16px;
+    }
+
+
+
+
+    .avaliacoes-direita {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 0px 0 60px 28px;
+    }
+
+
+
+
+    .botoes-navegacao {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        padding-right: 0;
+        gap: 20px;
+        z-index: 10;
+    }
+
+
+
+
+    .botoes-navegacao button {
+        color: #EDEBDE;
+        font-size: 20px;
+    }
+
+
+
+
+    .conteudo-avaliacoes {
+        padding-left: 0;
+        gap: 24px;
+    }
+
+
+
+
+    .titulo-avaliacoes {
+        align-self: flex-start;
+        padding-right: 0;
+        font-size: 75px;
+    }
+
+
+
+
+    .card-avaliacao {
+        width: 300px;
+        min-height: 310px;
+        border-radius: 30px;
+        padding: 24px 30px;
+        margin-left: 135px;
+    }
+}
+
+
+
+
+
+
+
+
+/* ================= RESPONSIVIDADE MOBILE (até 402px) ================= */
+@media (max-width: 402px) {
+
+
+
+
+    html,
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+
+
+
+    .fundo {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+    }
+
+
+
+
+    .fundo-preto {
+        content: url("/img/Fundo-preto-mobile.png");
+        width: 100%;
+        height: 90%;
+        object-fit: fill;
+    }
+
+
+
+
+    .circulo {
+        width: 54vw;
+        height: 54vw;
+        max-width: 245px;
+        max-height: 245px;
+        top: 80%;
+    }
+
+
+
+
+    .disco {
+        width: 70vw;
+        height: 70vw;
+        max-width: 355px;
+        max-height: 355px;
+        top: 80%;
+    }
+
+
+
+
+    .musica-esquerda {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 80px 36px 150px 36px;
+        justify-content: center;
+    }
+
+
+
+
+    .musica-destaque {
+        max-width: 220px;
+        margin-bottom: 145px;
+        margin-right: 35px;
+    }
+
+
+
+
+    .capa-destaque {
+        margin-bottom: 18px;
+    }
+
+
+
+
+    .info-musica-destaque {
+        margin-bottom: 20px;
+    }
+
+
+
+
+    .info-musica-destaque h2 {
+        font-size: 18px;
+    }
+
+
+
+
+    .controles-player {
+        margin-bottom: 16px;
+    }
+
+
+
+
+    .avaliacoes-direita {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 0px 0 60px 28px;
+    }
+
+
+
+
+    .botoes-navegacao {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        padding-right: 0;
+        gap: 20px;
+        z-index: 10;
+    }
+
+
+
+
+    .botoes-navegacao button {
+        color: #EDEBDE;
+        font-size: 20px;
+    }
+
+
+
+
+    .conteudo-avaliacoes {
+        padding-left: 0;
+        gap: 24px;
+    }
+
+
+
+
+    .titulo-avaliacoes {
+        align-self: flex-start;
+        padding-right: 0;
+        font-size: 60px;
+    }
+
+
+
+
+    .card-avaliacao {
+        width: 260px;
+        min-height: 310px;
+        border-radius: 30px;
+        padding: 24px 30px;
+        margin-left: -45px;
+    }
+}

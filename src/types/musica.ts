@@ -1,5 +1,6 @@
 import type { Album } from "./album";
 import type { Artista } from "./artista";
+import type { Genero } from "./genero";
 
 export interface Musica {
     idMusica: string;
@@ -12,4 +13,5 @@ export interface Musica {
     idAlbumNavigation: Album;
     idArtistaNavigation: Artista;
     idGenero: string;
+    idGeneroNavigation: Genero | null;
 }

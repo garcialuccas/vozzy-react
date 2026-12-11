@@ -8,4 +8,5 @@ export interface Artista{
     imagemPerfil: string | null;
     album: Album[];
     musica: Musica[];
+    imagemBanner: string | null;
 }

@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import type { Musica } from "../../types/musica";
+import "./itemMusica.css"
 
 interface Props {
     musica: Musica; 
@@ -12,9 +14,8 @@ export function ItemMusica({ musica, setMusicaSelecionada, musicaSelecionada }: 
 
     return (
         <li className="musica">
-            <button
+            <Link to={`/Detalhes/${musica.idAlbumNavigation?.idAlbum}/${musica.idMusica}`}
                 onClick={() => setMusicaSelecionada(musica)}
-                type="button"
                 className={musica.idMusica === musicaSelecionada?.idMusica ? "selecionado" : ""}
             >
                 <img src={musica.imagemCapa} alt={musica.nome} />
@@ -22,7 +23,7 @@ export function ItemMusica({ musica, setMusicaSelecionada, musicaSelecionada }: 
                     <span>{musica.nome}</span>
                 </div>
                 <span>{`${minutos}:${segundos}`}</span>
-            </button>
+            </Link >
         </li>
     );
 }

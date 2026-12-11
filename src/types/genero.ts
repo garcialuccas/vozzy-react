@@ -5,4 +5,5 @@ export interface Genero {
     nome: string;
     fotoGenero: string;
     musica: Musica[];
+    icone: string | null;
 }

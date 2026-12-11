@@ -1,0 +1,26 @@
+.botoes-navegacao {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.botoes-navegacao .botoes {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 24px;
+  color: #1c1917;
+  cursor: pointer;
+  text-decoration: none; /* Remove sublinhado padrão do <Link> */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.botoes-navegacao .botoes:hover {
+  transform: scale(1.15);
+}

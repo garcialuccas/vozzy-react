@@ -1,0 +1,100 @@
+/* Garante que o contador 01, 02, 03... funcione na lista */
+.lista-musicas {
+    list-style: none;
+    counter-reset: musica-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.musica {
+    counter-increment: musica-counter;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    font-family: "Arimo", sans-serif;
+}
+
+/* Número 01, 02, 03... à esquerda da capa */
+.musica::before {
+    content: counter(musica-counter, decimal-leading-zero);
+    color: #EDEBDE;
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 24px;
+}
+
+/* Link que envolve capa, título/artista e duração */
+.musica a {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    font-family: "Arimo", sans-serif;
+    transition: background-color 0.2s ease;
+}
+
+.musica a:hover,
+.musica a.selecionado {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Capa quadrada da música */
+.musica a img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Coluna com nome da música em cima e artista embaixo */
+.titulo-artista {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Nome da música ("Pelo tempo que durar") */
+.titulo-artista span:first-child {
+    color: #EDEBDE;
+    font-size: 18px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Nome do artista ("Marisa Monte") */
+.titulo-artista span:nth-child(2) {
+    color: #EDEBDE;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Duração ("3:20") alinhada na mesma linha do nome do artista */
+.musica a > span {
+    color: #EDEBDE;
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: auto;
+    align-self: flex-end;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+}

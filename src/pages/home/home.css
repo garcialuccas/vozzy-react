@@ -1,0 +1,554 @@
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #EDEBDE;
+}
+
+.fundo {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background-color: #EDEBDE;
+}
+
+/* Fundo preto diagonal da esquerda */
+.fundo-preto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 58%;
+    height: 100vh;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Círculo vermelho atrás da diagonal formando a meia-lua à direita do disco */
+.circulo {
+    height: 300px;
+    width: 300px;
+    background-color: #810100;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 45.8%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    box-shadow: 6px 10px 20px rgba(49, 49, 49, 0.45);
+}
+
+/* Disco de vinil central */
+.disco {
+    height: 600px;
+    width: 600px;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 46%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    animation: girarDisco 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes girarDisco {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ================= COLUNA ESQUERDA ================= */
+.home-esquerda {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    z-index: 3;
+    top: 6%;
+    left: 45px;
+    gap: 42px;
+    width: 430px;
+}
+
+.titulo-home {
+    color: #EDEBDE;
+    font-family: "BBH Bartle", sans-serif;
+    font-size: 64px;
+    line-height: 1.05;
+    letter-spacing: 1px;
+}
+
+/* Lista de músicas com contador 01, 02, 03, 04 */
+.lista-musicas {
+    list-style: none;
+    counter-reset: musica-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lista-musicas > span {
+    color: #EDEBDE;
+    font-family: "Arimo", sans-serif;
+}
+
+.item-musica {
+    counter-increment: musica-counter;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #EDEBDE;
+    font-family: "Arimo", sans-serif;
+    padding: 10px 22px 10px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Número 01, 02, 03, 04 à esquerda da capa */
+.item-musica::before {
+    content: counter(musica-counter, decimal-leading-zero);
+    font-size: 13px;
+    font-weight: 700;
+    color: #EDEBDE;
+    min-width: 22px;
+}
+
+/* Destaque sutil na música selecionada / hover igual à faixa 03 da imagem */
+.item-musica:hover,
+.item-musica.selecionada,
+.item-musica.ativo {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.item-musica img {
+    height: 54px;
+    width: 54px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.musica-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+}
+
+.musica-nome {
+    font-size: 14px;
+    font-weight: 500;
+    color: #EDEBDE;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.musica-artista {
+    font-size: 12px;
+    color: rgba(237, 235, 222, 0.78);
+}
+
+.musica-duracao {
+    position: static;
+    margin-left: auto;
+    font-size: 12px;
+    color: rgba(237, 235, 222, 0.85);
+}
+
+/* ================= COLUNA DIREITA ================= */
+.home-direita {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45%;
+    height: 100vh;
+    padding: 40px 0 40px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 4;
+}
+
+.botoes-navegacao {
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    padding-right: 60px;
+}
+
+.botoes-navegacao button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #1c1917;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.botoes-navegacao button:hover {
+    transform: scale(1.15);
+}
+
+/* Bloco de artistas */
+.artistas {
+    display: flex;
+    flex-direction: column;
+    margin: auto 0;
+    padding-left: 35px;
+    gap: 24px;
+    overflow: hidden;
+}
+
+/* Fileira horizontal de cards de artistas */
+.lista-artistas-horizontal {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    width: max-content;
+}
+
+.item-artista button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+}
+
+.item-artista img {
+    height: 215px;
+    width: 200px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.35;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.item-artista:hover img {
+    opacity: 0.65;
+}
+
+/* Primeiro card (artista selecionado) em 100% de opacidade */
+.item-artista.selecionado img {
+    opacity: 1;
+}
+
+.detalhes-artista-ativo {
+    display: flex;
+    flex-direction: column;
+    max-width: 345px;
+}
+
+.nome-artista {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    color: #1c1917;
+    font-family: "Arimo", sans-serif;
+}
+
+.nome-artista h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1c1917;
+}
+
+.nome-artista button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #1c1917;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.nome-artista button:hover {
+    transform: scale(1.15);
+}
+
+.info-artista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: #1c1917;
+    font-family: "Arimo", sans-serif;
+}
+
+.info-artista h4 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sobre-botao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.sobre-botao > span {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #262320;
+}
+
+/* Botão pílula "Ouvir" */
+.btn-ouvir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background-color: #1c1917;
+    box-shadow: 0px 6px 20px rgba(129, 1, 0, 0.6);
+    width: 210px;
+    height: 42px;
+    border-radius: 30px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-ouvir span {
+    font-size: 16px;
+    font-weight: 700;
+    color: #EDEBDE;
+}
+
+.btn-ouvir:hover {
+    transform: scale(1.04);
+    background-color: #690100;
+}
+
+/* ================= TELAS MÉDIAS / TABLET PAISAGEM (até 1029px) ================= */
+@media (max-width: 1029px) {
+    .fundo-preto {
+        width: 60%;
+    }
+
+    .circulo {
+        width: 310px;
+        height: 310px;
+        left: 48%;
+    }
+
+    .disco {
+        width: 310px;
+        height: 310px;
+        left: 46%;
+    }
+
+    .home-esquerda {
+        top: 4%;
+        left: 24px;
+        gap: 24px;
+        width: 340px;
+    }
+
+    .titulo-home {
+        font-size: 44px;
+    }
+
+    .lista-musicas {
+        gap: 10px;
+    }
+
+    .item-musica {
+        gap: 10px;
+        padding: 8px 12px;
+    }
+
+    .item-musica img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .faixa-musica {
+        width: 48%;
+        height: 90px;
+    }
+
+    .musica-selecionada {
+        width: 45%;
+        height: 90px;
+        padding: 0 24px;
+    }
+
+    .musica-selecionada img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .icones-controle-musica {
+        gap: 28px;
+    }
+
+    .home-direita {
+        width: 46%;
+        padding: 28px 24px 28px 30px;
+    }
+
+    .botoes-navegacao {
+        gap: 20px;
+        padding-right: 12px;
+    }
+
+    .artistas {
+        padding-left: 45px;
+        gap: 16px;
+    }
+
+    .item-artista img {
+        width: 160px;
+        height: 175px;
+    }
+
+    .detalhes-artista-ativo {
+        max-width: 260px;
+    }
+
+    .sobre-botao {
+        gap: 20px;
+    }
+
+    .btn-ouvir {
+        width: 175px;
+        height: 38px;
+    }
+}
+
+/* ================= CELULARES (até 768px) ================= */
+@media (max-width: 768px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .fundo {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fundo-preto {
+        content: url("/img/Fundo-preto-mobile.png");
+        width: 100%;
+        height: 60%;
+    }
+
+    .circulo {
+        width: 260px;
+        height: 260px;
+        top: 52%;
+        left: 50%;
+    }
+
+    .disco {
+        width: 340px;
+        height: 340px;
+        top: 52%;
+        left: 50%;
+    }
+
+    .home-esquerda {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        padding: 75px 24px 160px 24px;
+        gap: 24px;
+        z-index: 15;
+    }
+
+    .titulo-home {
+        font-size: 42px;
+    }
+
+    .faixa-musica {
+        display: none;
+    }
+
+    .musica-selecionada {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 72px;
+        background-color: #1c1917;
+        padding: 0 24px;
+        z-index: 20;
+        box-shadow: 0 -4px 15px rgba(133, 6, 6, 0.45);
+    }
+
+    .musica-selecionada img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .icones-controle-musica {
+        gap: 26px;
+    }
+
+    .home-direita {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 200px 24px 120px 24px;
+    }
+
+    .botoes-navegacao {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        padding-right: 0;
+        gap: 22px;
+        z-index: 7;
+    }
+
+    .botoes-navegacao button {
+        color: #EDEBDE;
+        font-size: 20px;
+    }
+
+    .artistas {
+        padding-left: 0;
+        margin: 0 auto;
+        max-width: 320px;
+        width: 100%;
+    }
+
+    .item-artista img {
+        width: 185px;
+        height: 200px;
+    }
+
+    .detalhes-artista-ativo {
+        max-width: 100%;
+    }
+}

@@ -12,6 +12,7 @@ import type { Usuario } from "../../types/usuario";
 import { obterUsuario } from "../../services/sessaoService";
 import "./detalhesMusica.css";
 import Player from "../../components/player/player";
+import type { Genero } from "../../types/genero";
 
 export function DetalhesMusica() {
     const { idArtista, idAlbum, idMusica } = useParams<{
@@ -37,10 +38,13 @@ export function DetalhesMusica() {
 
     const modalRef = useRef<HTMLDialogElement>(null);
 
+    const [generos, setGeneros] = useState<Genero[]>([])
+
     useEffect(() => {
         async function carregarUsuario() {
             try {
                 const u = await obterUsuario();
+                console.log(u?.nome)
                 setUsuario(u);
             } catch (erro) {
                 console.error("Erro ao obter usuário:", erro);
@@ -77,6 +81,17 @@ export function DetalhesMusica() {
                 }
 
                 setMusicas(listaMusicas);
+
+                const generosUnicos = Array.from(
+                    new Map(
+                        listaMusicas
+                            .map((m) => m.idGeneroNavigation)
+                            .filter((g): g is Genero => g != null)
+                            .map((g) => [g.idGenero, g])
+                    ).values()
+                )
+
+                setGeneros(generosUnicos);
 
                 const atual = listaMusicas.find((m) => String(m.idMusica) === idMusica) ?? listaMusicas[0] ?? null;
                 setMusicaSelecionada(atual);
@@ -129,6 +144,7 @@ export function DetalhesMusica() {
         idMusicaAlvo: string | null | undefined,
         nota: number
     ) {
+        console.log(idUsuario, idMusicaAlvo)
         if (!idUsuario || !idMusicaAlvo) {
             alert("Usuário ou música não identificados.");
             return;
@@ -181,6 +197,15 @@ export function DetalhesMusica() {
             <section className="detalhes-musica-esquerda">
                 {artista && <h3>{artista.nome}</h3>}
                 {album && <h2>{album.nome}</h2>}
+                {generos.length > 0 && (
+                    <div className="generos-album">
+                        {generos.map((g) => (
+                            <span key={g.idGenero} className="tag-genero">
+                                {g.nome}
+                            </span>
+                        ))}
+                    </div>
+                )}
                 <ol>
                     {musicas.map((m) => (
                         <ItemMusica

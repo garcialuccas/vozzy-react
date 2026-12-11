@@ -162,3 +162,16 @@ body {
         margin-bottom: 35px;
     }
 }
+
+button.card-genero {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    position: relative;
+    z-index: 1;
+}
+
+button.card-genero.ativo {
+    outline: 2px solid #1db954; /* destaque visual quando selecionado */
+}

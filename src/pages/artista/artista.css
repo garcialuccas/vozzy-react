@@ -1,0 +1,136 @@
+.pagina-artista {
+    height: 100vh;
+    width: 100vw;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #141414;
+    color: #ffffff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.header-artista {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 5%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.header-artista > * {
+    pointer-events: auto;
+}
+
+.header-artista a,
+.header-artista button {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.banner-artista {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    min-height: 430px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 5% 24px 5%;
+    box-sizing: border-box;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.banner-artista::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 20, 20, 0.1) 0%,
+        rgba(20, 20, 20, 0.25) 55%,
+        rgba(20, 20, 20, 0.88) 88%,
+        #141414 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.imagem-perfil-artista {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    z-index: 0;
+}
+
+.nome-artista-titulo {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #ffffff;
+    transform: scaleX(1.08);
+    transform-origin: left bottom;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
+
+.grid-musicas {
+    position: relative;
+    list-style: none;
+    width: 100%;
+    margin: 0;
+    padding: 28px 5% 64px 5%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 80px;
+    row-gap: 24px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+.grid-musicas img {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 0;
+}
+
+.artista-nao-encontrado {
+    padding: 160px 5% 0 5%;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #b3b3b3;
+}
+
+@media (max-width: 900px) {
+    .banner-artista {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .grid-musicas {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
+}

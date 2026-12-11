@@ -1,5 +1,6 @@
 import type { RefObject } from "react";
 import type { Musica } from "../../types/musica";
+import "./player.css";
 
 interface PlayerProps {
     musicaSelecionada: Musica | null;
@@ -14,6 +15,7 @@ interface PlayerProps {
 export function Player({
     musicaSelecionada,
     audioRef,
+    tocando,
     tocarMusica,
     pausarMusica,
     trocarFaixa,
@@ -26,10 +28,11 @@ export function Player({
         <div className="musica-selecionada">
             <img src={musicaSelecionada.imagemCapa} alt={musicaSelecionada.nome} />
 
+            <span>{musicaSelecionada.nome}</span>
+
             {/* Player invisível que toca o áudio */}
             <audio
                 ref={audioRef}
-                // Troque pelo campo de áudio do seu tipo Musica (ex: musicaSelecionada.audioUrl)
                 src={musicaSelecionada.linkMusica}
                 onEnded={() => {
                     setTocando(false);
@@ -41,19 +44,20 @@ export function Player({
                 <button type="button" onClick={() => trocarFaixa("anterior")}>
                     <i className="fa-solid fa-backward-step" aria-hidden="true"></i>
                 </button>
-                {musicaSelecionada.linkMusica != null ?
-                    <>
-                        <button type="button" onClick={tocarMusica} disabled={!musicaSelecionada}>
-                            <i className="fa-solid fa-play" aria-hidden="true"></i>
-                        </button>
-                        <button type="button" onClick={pausarMusica} disabled={!musicaSelecionada}>
-                            <i className="fa-solid fa-pause" aria-hidden="true"></i>
-                        </button>
-                    </>
-                    :
-                    <>
-                    </>
-                }
+
+                {musicaSelecionada.linkMusica != null && (
+                    <button
+                        type="button"
+                        onClick={tocando ? pausarMusica : tocarMusica}
+                        aria-label={tocando ? "Pausar" : "Tocar"}
+                    >
+                        <i
+                            className={`fa-solid ${tocando ? "fa-pause" : "fa-play"}`}
+                            aria-hidden="true"
+                        ></i>
+                    </button>
+                )}
+
                 <button type="button" onClick={() => trocarFaixa("proxima")}>
                     <i className="fa-solid fa-forward-step" aria-hidden="true"></i>
                 </button>
